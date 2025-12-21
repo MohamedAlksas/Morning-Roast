@@ -3,13 +3,14 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Menu — Morning Roast</title>
+  <title>Menu — Brew Culture</title>
   <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/cart.css">
 </head>
 <body class="theme-light">
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="index.html"><img src="assets/logo.svg" alt="" class="logo" /><span class="brand-title">Morning Roast</span></a>
+      <a class="brand" href="index.html"><img src="assets/logo.svg" alt="" class="logo" /><span class="brand-title">Brew Culture</span></a>
       <nav class="main-nav" aria-label="Primary">
         <ul class="nav-list">
           <li><a href="index.html">Home</a></li>
@@ -23,13 +24,20 @@
         <button id="darkModeToggle2" class="btn btn-ghost">🌙</button>
       </div>
     </div>
+<div class="cart-icon-wrapper">
+  <div class="cart-icon">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+      <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/>
+    </svg>
+    <span class="cart-badge">0</span>
+  </div>
+</div>
   </header>
 
   <main class="container">
     <section>
       <h1>Our Menu</h1>
-      <p class="muted">Data fetched live from an external API (course requirement).</p>
-
+      <p class="muted">
       <div class="menu-controls">
         <label>Filter:
           <select id="filterSelect" aria-label="Filter drinks">
@@ -46,8 +54,14 @@
       </div>
 
       <div id="menuGrid" class="grid grid-3">
-        <!-- JS inserts menu items -->
       </div>
+      <button class="add-to-cart-btn" 
+        data-id="unique-id" 
+        data-name="Product Name" 
+        data-price="5.99"
+        data-image="image-url.jpg">
+    Add to Cart
+</button>
     </section>
 
     <aside class="cart-aside" aria-labelledby="cartHeading">
@@ -60,13 +74,13 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <div>© Morning Roast</div>
-      <div><small>Project for Web Development course</small></div>
+      <div>© Brew Culture</div>
     </div>
   </footer>
 
   <script src="js/darkmode.js" defer></script>
   <script src="js/main.js" defer></script>
   <script src="js/menu.js" defer></script>
+  <script src="js/cart.js"></script>
 </body>
 </html>
