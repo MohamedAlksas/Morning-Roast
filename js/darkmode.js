@@ -1,6 +1,6 @@
-// Dark mode initializer: sync UI and storage with main.js (no duplicate click handlers)
+
 (function(){
-  const KEY = 'mr-theme'; // keep consistent with js/main.js
+  const KEY = 'mr-theme'; 
   const body = document.body;
 
   function updateButtons(t){
@@ -22,7 +22,6 @@
   const initial = saved || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
   applyTheme(initial);
 
-  // Listen for changes from other tabs/windows and sync UI
   window.addEventListener('storage', function(e){
     if(e.key === KEY){
       const t = e.newValue === 'dark' ? 'dark' : 'light';

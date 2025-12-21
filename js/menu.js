@@ -1,4 +1,4 @@
-// Simple menu script using local items, images and EGP prices
+// Updated menu.js with Cart Integration
 (function(){
   const ITEMS = [
     {id:'espresso', title:'Espresso', description:'Strong, short shot', temp:'hot', price:30, image:'assets/espresso.jpeg'},
@@ -24,8 +24,6 @@
 
   function escape(s=''){ return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 
-  // Attempt alternative extensions when an image fails to load.
-  // Usage: set <img onerror="tryAlternatives(this)">
   function tryAlternatives(img){
     try{
       var alts = ['.jpeg','.jpg','.png','.webp','.svg'];
@@ -54,7 +52,13 @@
           <strong>${escape(it.price)} EGP</strong>
           <div style="display:flex;gap:8px;align-items:center">
             <button class="btn btn-outline fav-btn" data-id="${escape(it.id)}">❤️</button>
-            <button class="btn btn-ghost" onclick="alert('Order: ${escape(it.title)}')">Order</button>
+            <button class="btn btn-primary add-to-cart-btn" 
+                    data-id="${escape(it.id)}" 
+                    data-title="${escape(it.title)}" 
+                    data-price="${escape(it.price)}"
+                    data-image="${escape(it.image)}">
+              🛒 Add
+            </button>
           </div>
         </div>
       </article>`;
@@ -65,9 +69,27 @@
     if(!grid) return;
     if(!list || !list.length) { grid.innerHTML = '<p class="muted">No items.</p>'; return; }
     grid.innerHTML = list.map(itemHtml).join('');
+    
+    // Favorite buttons
     grid.querySelectorAll('.fav-btn').forEach(b=>{
       b.addEventListener('click', ()=>{
         const id=b.dataset.id; const it=ITEMS.find(x=>x.id===id); if(!it) return; addFav(it); renderFavs();
+      });
+    });
+
+    // Add to cart buttons
+    grid.querySelectorAll('.add-to-cart-btn').forEach(b=>{
+      b.addEventListener('click', ()=>{
+        if(window.cart) {
+          window.cart.addItem(
+            b.dataset.id,
+            b.dataset.title,
+            b.dataset.price,
+            b.dataset.image
+          );
+        } else {
+          alert('Cart system not loaded yet. Please refresh the page.');
+        }
       });
     });
   }
@@ -104,5 +126,8 @@
   }
 
   document.addEventListener('DOMContentLoaded', ()=>{ initMenuPage(); initHomePreview(); });
+
+  // Make tryAlternatives global so it can be called from HTML
+  window.tryAlternatives = tryAlternatives;
 
 })();
