@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Contact — Brew Culture</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+</head>
+<body class="theme-light">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html"><img src="assets/logo.svg" alt="" class="logo" /><span class="brand-title">Brew Culture</span></a>
+      <nav class="main-nav" aria-label="Primary">
+        <ul class="nav-list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="reviews.html">Reviews</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a class="active" href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <button id="darkModeToggle" class="btn btn-ghost" aria-pressed="false">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1>Contact</h1>
+    <p>Visit us — 6 October , Giza — Open 8:00 AM — 12:00 AM</p>
+
+    <section class="contact-grid">
+      <form id="contactForm" class="contact-form" novalidate>
+        <label>
+          Name
+          <input id="contactName" required />
+        </label>
+        <label>
+          Email
+          <input id="contactEmail" type="email" required />
+        </label>
+        <label>
+          Message
+          <textarea id="contactMessage" rows="5" required></textarea>
+        </label>
+        <button class="btn" type="submit">Send Message</button>
+        <p id="contactStatus" class="muted" aria-live="polite"></p>
+      </form>
+
+      <div class="map-card">
+        <h3>Find Us</h3>
+        <div id="map" style="height:300px;border-radius:8px"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© Brew Culture</div>
+    </div>
+  </footer>
+
+  <script src="js/darkmode.js" defer></script>
+  <script src="js/darkmode.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/contact.js" defer></script>
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <script>
+    (function(){
+      var lat = 29.977, lng = 30.948; 
+      try{
+        var map = L.map('map').setView([lat,lng], 15);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
+          maxZoom: 19,
+          attribution: '© OpenStreetMap'
+        }).addTo(map);
+        L.marker([lat,lng]).addTo(map).bindPopup('October 6 University').openPopup();
+      }catch(e){
+        console.warn('Map init failed', e);
+      }
+    })();
+  </script>
+</body>
+</html>
